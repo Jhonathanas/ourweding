@@ -47,4 +47,5 @@ Suite ini menguji alur utama sekaligus isolasi data antar-tenant dan kasus token
 - Rencana MVP: [`docs/rencana-mvp.md`](docs/rencana-mvp.md)
 - Setup database: [`docs/setup-db.md`](docs/setup-db.md)
 - Panduan pengujian: [`docs/pengujian.md`](docs/pengujian.md)
-- Deploy Dokploy (gratis/self-hosted): [`docs/deploy-dokploy.md`](docs/deploy-dokploy.md)
+- Deploy SnapDeploy (utama, free tier): [`docs/deploy-snapdeploy.md`](docs/deploy-snapdeploy.md)
+- Deploy Dokploy (alternatif self-hosted): [`docs/deploy-dokploy.md`](docs/deploy-dokploy.md)
