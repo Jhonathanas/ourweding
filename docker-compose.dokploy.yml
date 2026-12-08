@@ -28,7 +28,7 @@ services:
   migrate:
     build:
       context: .
-      target: migrator
+      dockerfile: Dockerfile.migrate
     environment:
       DATABASE_URL: ${DATABASE_URL}
     depends_on:

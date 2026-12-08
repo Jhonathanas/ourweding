@@ -7,10 +7,16 @@ langsung oleh SnapDeploy.
 ## Ringkasan rencana
 
 ```
-GitHub  ──push──▶  SnapDeploy free (container web, ARM64)
+GitHub  ──push──▶  SnapDeploy free (1 container: FE + BE Next.js, ARM64)
                          │
                          └── DATABASE_URL ──▶ Neon / Supabase (Postgres gratis)
 ```
+
+**FE dan BE tidak dipisah.** Aplikasi ini fullstack Next.js (App Router +
+Server Actions): halaman UI dan logika backend berjalan di proses/container yang
+sama. Yang terpisah hanya database. Jadi 1 container SnapDeploy sudah cukup —
+tidak perlu deploy frontend statis dan backend terpisah. Kalau nanti pindah ke
+backend Go (di luar MVP), baru bisa jadi container kedua dengan database yang sama.
 
 - **Web** : SnapDeploy free container (512 MB RAM, 0.25 vCPU), build dari `Dockerfile`.
 - **DB**  : Postgres eksternal gratis. Add-on database SnapDeploy **berbayar**
@@ -32,6 +38,7 @@ GitHub  ──push──▶  SnapDeploy free (container web, ARM64)
 | Persistent disk | Tidak ada | Semua state harus di DB (sudah begitu) |
 | Arsitektur | Build ARM64 | `Dockerfile` kita multi-arch, aman |
 | WebSocket | Always-On only | MVP tidak pakai WebSocket, aman |
+| Dockerfile | Maks 2 stage | `Dockerfile` kita sengaja 2 stage: `builder` + `runner` |
 
 **Kesimpulan:** free tier cocok untuk demo/testing dan masa pengembangan. Untuk
 undangan pernikahan yang benar-benar dibagikan, pertimbangkan **Always-On Small

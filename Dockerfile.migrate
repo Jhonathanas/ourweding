@@ -1,0 +1,11 @@
+# Image sekali jalan untuk `prisma migrate deploy` (dipakai compose Dokploy).
+# Tidak dipakai SnapDeploy; Dockerfile utama sengaja dibatasi 2 stage.
+FROM node:22-alpine AS migrator
+RUN apk add --no-cache libc6-compat openssl
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+COPY prisma ./prisma
+
+CMD ["npx", "prisma", "migrate", "deploy"]

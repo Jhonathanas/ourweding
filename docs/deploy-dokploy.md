@@ -46,7 +46,8 @@ Pastikan `.env` **tidak** ikut ter-commit (sudah ada di `.gitignore`). Hanya `.e
 
 File yang dipakai saat deploy:
 
-- `Dockerfile` — multi-stage: `runner` (Next.js standalone) + `migrator` (Prisma migrate).
+- `Dockerfile` — 2 stage: `builder` (next build) + `runner` (standalone), sesuai limit SnapDeploy free.
+- `Dockerfile.migrate` — image sekali jalan untuk `prisma migrate deploy` (dipakai compose Dokploy, tidak dipakai SnapDeploy).
 - `docker-compose.dokploy.yml` — stack `db` + `migrate` + `web`.
 - `.env.dokploy.example` — referensi variabel environment.
 
