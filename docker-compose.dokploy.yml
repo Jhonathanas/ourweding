@@ -1,0 +1,58 @@
+# Compose produksi untuk Dokploy (Compose type: Docker Compose).
+# File ini sengaja dipisah dari docker-compose.yml yang dipakai untuk DB lokal.
+#
+# Nilai ${...} diambil dari tab Environment di Dokploy (ditulis ke .env).
+# Lihat docs/deploy-dokploy.md untuk daftar variabel yang wajib diisi.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ourweding}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD wajib diisi}
+      POSTGRES_DB: ${POSTGRES_DB:-ourweding}
+    volumes:
+      - ourweding_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-ourweding} -d ${POSTGRES_DB:-ourweding}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  # Service sekali jalan: menerapkan migrasi Prisma sebelum web start.
+  migrate:
+    build:
+      context: .
+      target: migrator
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    build:
+      context: .
+      target: runner
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      AUTH_SECRET: ${AUTH_SECRET}
+      AUTH_URL: ${AUTH_URL}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    expose:
+      - "3000"
+
+volumes:
+  ourweding_pgdata:

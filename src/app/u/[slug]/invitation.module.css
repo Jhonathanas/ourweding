@@ -1,0 +1,414 @@
+.main {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(180deg, #fbf1f2 0%, #ffffff 45%, #fffaf8 100%);
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 760px;
+  background: #ffffff;
+  border: 1px solid #f0e4e5;
+  border-radius: 24px;
+  padding: 40px 28px;
+  box-shadow: 0 10px 30px rgba(60, 30, 35, 0.05);
+}
+
+.eyebrow {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b4535c;
+  margin-bottom: 14px;
+}
+
+.coupleName {
+  text-align: center;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.15;
+  color: #2a2022;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  text-align: center;
+  color: #6b6163;
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+.notice,
+.noticeWarning {
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.notice {
+  background: #fbf6f6;
+  border: 1px solid #efe3e4;
+  color: #5f5557;
+}
+
+.noticeWarning {
+  background: #fff8e8;
+  border: 1px solid #f0e2b8;
+  color: #7a5a08;
+}
+
+.greeting {
+  text-align: center;
+  padding: 24px 16px;
+  margin: 10px 0 24px;
+  border-top: 1px solid #f0e4e5;
+  border-bottom: 1px solid #f0e4e5;
+}
+
+.greetingLabel {
+  font-size: 0.9rem;
+  color: #7a7072;
+  margin-bottom: 6px;
+}
+
+.greetingName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2a2022;
+  margin-bottom: 8px;
+}
+
+.greetingNote {
+  color: #6b6163;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.details {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.detailItem {
+  padding: 20px;
+  background: #fffafa;
+  border: 1px solid #f3e8e9;
+  border-radius: 14px;
+}
+
+.detailLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a06169;
+  margin-bottom: 8px;
+}
+
+.detailValue {
+  color: #2f2728;
+  font-size: 1rem;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.mapLink {
+  display: inline-block;
+  margin-top: 10px;
+  color: #b4535c;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.messageBox {
+  padding: 22px 20px;
+  background: #fff;
+  border: 1px solid #efe3e4;
+  border-radius: 14px;
+  margin-bottom: 24px;
+}
+
+.messageText {
+  color: #4f4547;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+.rsvpSection {
+  padding: 24px 20px;
+  background: #fcf7f7;
+  border: 1px solid #efe3e4;
+  border-radius: 16px;
+}
+
+.sectionTitle {
+  font-size: 1.15rem;
+  color: #2a2022;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.rsvpPlaceholder,
+.rsvpPlaceholderMuted {
+  padding: 18px 16px;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.7;
+  font-size: 0.94rem;
+}
+
+.rsvpPlaceholder {
+  background: #ffffff;
+  border: 1px solid #eadedf;
+  color: #4f4547;
+}
+
+.rsvpPlaceholderMuted {
+  background: #fbf6f6;
+  border: 1px dashed #e6d8da;
+  color: #7a7072;
+}
+
+.rsvpHint {
+  margin-top: 8px;
+  color: #7a7072;
+  font-size: 0.88rem;
+}
+
+.footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: #8a7f81;
+}
+
+.footerBrand {
+  color: #b4535c;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+}
+
+/* RSVP form styles */
+.required {
+  color: #c44b5a;
+}
+
+.rsvpForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.rsvpExisting {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #eadedf;
+  color: #5f5557;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.rsvpError,
+.rsvpSuccess {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.rsvpError {
+  background: #fff1f2;
+  border: 1px solid #f3cfd2;
+  color: #9f2d3a;
+}
+
+.rsvpSuccess {
+  background: #f0fbf4;
+  border: 1px solid #cfe8d8;
+  color: #236343;
+}
+
+.rsvpFieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rsvpLegend,
+.rsvpLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #3f3537;
+  margin-bottom: 8px;
+}
+
+.rsvpOptions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rsvpOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  border: 1px solid #dccfd1;
+  background: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #5b5254;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.rsvpOption input {
+  accent-color: #b4535c;
+}
+
+.rsvpOptionActive {
+  border-color: #b4535c;
+  background: #fdf2f3;
+  color: #8f3f47;
+}
+
+.rsvpInput,
+.rsvpTextarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid #dccfd1;
+  background: #fff;
+  color: #2a2022;
+  font-size: 0.95rem;
+  outline: none;
+  font-weight: 400;
+}
+
+.rsvpInput:focus,
+.rsvpTextarea:focus {
+  border-color: #c97a82;
+  box-shadow: 0 0 0 3px rgba(180, 83, 92, 0.1);
+}
+
+.rsvpTextarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+.rsvpSubmit {
+  padding: 13px 20px;
+  border-radius: 10px;
+  background: #b4535c;
+  border: 1px solid #b4535c;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.rsvpSubmit:hover {
+  background: #8f3f47;
+}
+
+.rsvpSubmit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+@media (max-width: 560px) {
+  .rsvpOptions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Countdown styles */
+.countdown {
+  margin: 0 0 24px;
+  padding: 20px 18px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fdf4f4 0%, #fff 100%);
+  border: 1px solid #f0e4e5;
+  text-align: center;
+}
+
+.countdownLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a06169;
+  margin-bottom: 14px;
+}
+
+.countdownGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.countdownUnit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 6px;
+  background: #ffffff;
+  border: 1px solid #f3e8e9;
+  border-radius: 12px;
+}
+
+.countdownValue {
+  font-size: clamp(1.35rem, 5vw, 1.8rem);
+  font-weight: 700;
+  color: #8f3f47;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdownUnitLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8a7f81;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.countdownStatus {
+  color: #6b6163;
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+  .countdownGrid {
+    gap: 6px;
+  }
+
+  .countdownUnit {
+    padding: 10px 4px;
+  }
+}

@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RsvpStatus {
+  hadir
+  tidak_hadir
+  ragu
+}
+
+model User {
+  id           String      @id @default(cuid())
+  name         String
+  email        String      @unique
+  passwordHash String      @map("password_hash")
+  createdAt    DateTime    @default(now()) @map("created_at")
+
+  invitation   Invitation?
+
+  @@map("users")
+}
+
+model Invitation {
+  id          String   @id @default(cuid())
+  userId      String   @unique @map("user_id")
+  slug        String   @unique
+  coupleName  String   @map("couple_name")
+  title       String?
+  eventDate   DateTime @map("event_date") @db.Date
+  eventTime   String   @map("event_time")
+  location    String
+  mapsUrl     String?  @map("maps_url")
+  message     String?  @db.Text
+  isPublished Boolean  @default(false) @map("is_published")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guests Guest[]
+  rsvps  Rsvp[]
+
+  @@map("invitations")
+}
+
+model Guest {
+  id           String   @id @default(cuid())
+  invitationId String   @map("invitation_id")
+  name         String
+  phone        String?
+  quota        Int      @default(1)
+  note         String?
+  token        String   @unique
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  invitation Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  rsvp       Rsvp?
+
+  @@index([invitationId])
+  @@map("guests")
+}
+
+model Rsvp {
+  id           String     @id @default(cuid())
+  guestId      String     @unique @map("guest_id")
+  invitationId String     @map("invitation_id")
+  status       RsvpStatus
+  pax          Int
+  message      String?    @db.Text
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  guest      Guest      @relation(fields: [guestId], references: [id], onDelete: Cascade)
+  invitation Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId])
+  @@map("rsvps")
+}
