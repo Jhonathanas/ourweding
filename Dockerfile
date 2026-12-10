@@ -31,9 +31,7 @@ RUN apk add --no-cache libc6-compat openssl
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-# HOSTNAME=0.0.0.0 wajib agar app bisa diakses dari load balancer.
-# PORT sengaja tidak di-set: SnapDeploy menyuntikkan PORT sendiri.
-ENV HOSTNAME=0.0.0.0
+# PORT sengaja tidak di-set: platform (SnapDeploy/Dokploy) menyuntikkan PORT sendiri.
 
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
@@ -45,4 +43,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 USER nextjs
 EXPOSE 3000
 
-CMD ["node", "server.js"]
+# Paksa bind ke 0.0.0.0. ENV HOSTNAME bisa dioverride oleh platform,
+# sehingga diset di CMD agar server bisa dijangkau health check/load balancer.
+# PORT dihormati bila disuntikkan platform; default 3000.
+CMD ["sh", "-c", "export HOSTNAME=0.0.0.0; export PORT=${PORT:-3000}; exec node server.js"]

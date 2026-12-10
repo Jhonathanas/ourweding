@@ -111,6 +111,8 @@ Kalau repo sudah berisi commit lain, `git pull --rebase origin main` dulu.
 
 ### 4. Verifikasi
 
+- Health check: `https://ourweding.containers.snapdeploy.app/health` harus balas
+  `ok` (HTTP 200). Route ini ada di `src/app/health/route.ts`.
 - Landing page, register, login.
 - Buat undangan, tambah tamu, buka link personal, submit/ubah RSVP.
 - Cek dashboard statistik.
